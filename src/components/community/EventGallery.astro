@@ -2,8 +2,23 @@
 import Photo from "./Photo.astro";
 import Button from "./Button.astro";
 import { photos } from "../../data/community";
+
+interface AlbumPhoto {
+  name: string;
+  alt: string;
+  src: string;
+  thumbnail: string;
+  width: number;
+  height: number;
+}
+
+interface Props {
+  albumPhotos?: AlbumPhoto[];
+}
+
+const { albumPhotos } = Astro.props;
 const featuredPhotoName = "meetup";
-const galleryPhotos = [
+const galleryPhotos = albumPhotos ?? [
   ...photos.filter((photo) => photo.name === featuredPhotoName),
   ...photos.filter((photo) => photo.name !== featuredPhotoName),
 ];
@@ -34,32 +49,47 @@ const sizes = {
 >
   <div class="event-gallery-grid">
     {
-      galleryPhotos.map((photo) => (
-        <figure
-          class:list={[
-            "reveal",
-            {
-              "event-gallery-big": tiles[photo.name] === "big",
-              "event-gallery-wide": tiles[photo.name] === "wide",
-            },
-          ]}
-        >
-          <a
-            class="event-gallery-photo"
-            href={`/images/community/${photo.name}-1800.webp`}
-            data-event-photo
-            aria-label={`Enlarge photo: ${photo.alt}`}
-            aria-controls="meetup-photo-dialog"
-            aria-haspopup="dialog"
+      galleryPhotos.map((photo) => {
+        const albumPhoto = "thumbnail" in photo ? photo : undefined;
+        const tile = albumPhoto ? undefined : tiles[photo.name];
+        return (
+          <figure
+            class:list={[
+              !albumPhoto && "reveal",
+              {
+                "event-gallery-big": tile === "big",
+                "event-gallery-wide": tile === "wide",
+              },
+            ]}
           >
-            <Photo
-              name={photo.name}
-              alt={photo.alt}
-              sizes={sizes[tiles[photo.name] ?? "single"]}
-            />
-          </a>
-        </figure>
-      ))
+            <a
+              class="event-gallery-photo"
+              href={albumPhoto?.src ?? `/images/community/${photo.name}-1800.webp`}
+              data-event-photo
+              aria-label={`Enlarge photo: ${photo.alt}`}
+              aria-controls="meetup-photo-dialog"
+              aria-haspopup="dialog"
+            >
+              {albumPhoto ? (
+                <img
+                  src={albumPhoto.thumbnail}
+                  alt={albumPhoto.alt}
+                  width={albumPhoto.width}
+                  height={albumPhoto.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <Photo
+                  name={photo.name}
+                  alt={photo.alt}
+                  sizes={sizes[tile ?? "single"]}
+                />
+              )}
+            </a>
+          </figure>
+        );
+      })
     }
   </div>
   <dialog
@@ -87,7 +117,7 @@ const sizes = {
     <div class="event-photo-image-frame">
       <img
         class="event-photo-full"
-        src="/images/community/meetup-1200.webp"
+        src={albumPhotos?.[0]?.thumbnail ?? "/images/community/meetup-1200.webp"}
         alt="GHL Bangladesh meetup photo"
       />
     </div>
@@ -116,7 +146,7 @@ const sizes = {
 </div>
 
 <!-- green disc that follows the mouse over the gallery -->
-<div class="cursor-view" aria-hidden="true">View</div>
+{!albumPhotos && <div class="cursor-view" aria-hidden="true">View</div>}
 
 <script>
   const root = document.documentElement;

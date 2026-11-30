@@ -1,3 +1,5 @@
+import meetupAlbum from "./meetup-2026.json";
+
 export const groupUrl = "https://www.facebook.com/groups/highlevelbangladesh";
 export const mastermindStatus =
   "5 members have already joined, 3 guests are confirmed, and more guests are on the way.";
@@ -205,7 +207,8 @@ export const lastEvent = {
   summary:
     "An unofficial, community-driven meetup: GHL users in one room, asking questions and sharing what was actually working for them.",
   organisers: "Co-organised by Mehedi Sharif and Shariful Islam",
-  galleryUrl: "/events/meetup-2026",
+  galleryUrl: "/meetups/meetup-2026",
+  photoCount: meetupAlbum.length,
   // group photo shown on the event card (one of the gallery photos above)
   photo: "meetup",
 };

@@ -13,14 +13,8 @@ const year = date.getUTCFullYear();
 <section class="events-overview" id="events" aria-labelledby="events-heading">
   <div class="wrap">
     <div class="events-head reveal">
-      <div>
-        <span class="kicker">Events</span>
-        <h2 id="events-heading">Let’s take the conversation offline.</h2>
-      </div>
-      <p>
-        Come for a new idea. Stay for the connections. Our local meetups bring
-        the community together to learn, ask questions, and share.
-      </p>
+      <span class="kicker">Meetups</span>
+      <h2 id="events-heading">Let’s take the conversation offline.</h2>
     </div>
 
     <div class="events-grid">
@@ -39,8 +33,8 @@ const year = date.getUTCFullYear();
               />
             )
           }
-          <span class="event-badge">Last event</span>
-          <span class="event-count">{photos.length} photos</span>
+          <span class="event-badge">Last meetup</span>
+          <span class="event-count">{lastEvent.photoCount} photos</span>
         </div>
         <div class="event-body">
           <time class="event-cal" datetime={lastEvent.date}
@@ -76,7 +70,7 @@ const year = date.getUTCFullYear();
       >
         <div class="ticket-top">
           <span class="event-badge event-badge-live"
-            ><span class="event-pulse" aria-hidden="true"></span>Upcoming event</span
+            ><span class="event-pulse" aria-hidden="true"></span>Upcoming meetup</span
           >
           <div class="event-cal event-cal-tba" aria-hidden="true">
             <span class="event-cal-top">Date</span><strong>TBA</strong>
@@ -98,21 +92,11 @@ const year = date.getUTCFullYear();
   .events-overview {
     padding: clamp(64px, 8vw, 110px) 0;
   }
-  .events-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
-    gap: clamp(24px, 6vw, 96px);
-    align-items: end;
-  }
   /* same size as the Community heading: 72px on desktop */
   .events-head h2 {
     margin-top: 18px;
     font-size: clamp(38px, 5vw, 72px);
     line-height: 1.04;
-  }
-  .events-head p {
-    margin: 0;
-    color: var(--ink-2);
   }
   .events-grid {
     display: grid;
@@ -377,10 +361,6 @@ const year = date.getUTCFullYear();
   }
 
   @media (max-width: 900px) {
-    .events-head {
-      grid-template-columns: 1fr;
-      align-items: start;
-    }
     .events-grid {
       grid-template-columns: 1fr;
     }

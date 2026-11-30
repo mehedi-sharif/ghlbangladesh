@@ -1,12 +1,12 @@
 ---
-// Events page, meetup photos: every gallery photo on a strip of film that
+// Events page: a selection of meetup photos on a strip of film that
 // drifts across the screen. It stops while pointed at, and the round button
 // stops and restarts it. A second copy of the photos makes the loop seamless;
 // it is hidden from screen readers and can't be focused. With reduced motion
 // the strip stands still and scrolls sideways instead.
 import Button from "./Button.astro";
 import Photo from "./Photo.astro";
-import { albumUrl, lastEvent, photos } from "../../data/community";
+import { lastEvent, photos } from "../../data/community";
 ---
 
 <section
@@ -43,8 +43,8 @@ import { albumUrl, lastEvent, photos } from "../../data/community";
       >
       <Button
         variant="ghost"
-        label="Explore the full event album"
-        href={albumUrl}
+        label="View all meetup photos"
+        href={lastEvent.galleryUrl}
       />
     </div>
   </div>

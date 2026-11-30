@@ -7,9 +7,16 @@
 /programs/* /events 301
 /blog /resources 301
 /blog/* /resources 301
+/events/meetup-2026 /meetups/meetup-2026 301
+/events/meetup-2026/ /meetups/meetup-2026 301
+/meetup /meetups 301
+/meetup/ /meetups 301
+/meetup/meetup-2026 /meetups/meetup-2026 301
+/meetup/meetup-2026/ /meetups/meetup-2026 301
 /webinars /meetups 301
 /webinars/ /meetups 301
-/webinars/next-webinar /meetup/getting-started-with-gohighlevel 301
-/webinars/next-webinar/ /meetup/getting-started-with-gohighlevel 301
-/meetups/getting-started-with-gohighlevel /meetup/getting-started-with-gohighlevel 301
-/meetups/getting-started-with-gohighlevel/ /meetup/getting-started-with-gohighlevel 301
+/webinars/next-webinar /meetups/getting-started-with-gohighlevel 301
+/webinars/next-webinar/ /meetups/getting-started-with-gohighlevel 301
+# Avoid the previously cached redirect from the plural detail URL.
+/meetup/getting-started-with-gohighlevel /meetups/getting-started-with-gohighlevel?from=meetup 301
+/meetup/getting-started-with-gohighlevel/ /meetups/getting-started-with-gohighlevel?from=meetup 301

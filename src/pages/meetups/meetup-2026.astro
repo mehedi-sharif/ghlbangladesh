@@ -1,0 +1,41 @@
+---
+import Layout from "../../layouts/CommunityLayout.astro";
+import Join from "../../components/community/Join.astro";
+import EventGallery from "../../components/community/EventGallery.astro";
+import { photos } from "../../data/community";
+import album from "../../data/meetup-2026.json";
+
+const albumFolder = "/images/meetup-2026";
+const knownDescriptions = new Map(
+  photos.map((photo) => [photo.name, photo.alt]),
+);
+const albumPhotos = album.map((photo, index) => ({
+  ...photo,
+  alt:
+    knownDescriptions.get(photo.name) ??
+    `GHL Meetup Bangladesh 2026 photo ${index + 1}`,
+  src: `${albumFolder}/${photo.name}.webp`,
+  thumbnail: `${albumFolder}/${photo.name}-thumb.webp`,
+}));
+---
+
+<Layout title="GHL Meetup Bangladesh 2026 — Photo Gallery">
+  <section class="page-hero wrap">
+    <a href="/meetups" class="back-link">← All meetups</a>
+    <span class="eyebrow">GHL Bangladesh chapter</span>
+    <h1>GHL Meetup<br />Bangladesh 2026.</h1>
+    <p>{albumPhotos.length} photos from the meetup.</p>
+  </section>
+
+  <section class="wrap complete-album" aria-label="Meetup photo gallery">
+    <EventGallery albumPhotos={albumPhotos} />
+  </section>
+
+  <Join />
+</Layout>
+
+<style>
+  .complete-album {
+    padding-bottom: clamp(48px, 7vw, 96px);
+  }
+</style>

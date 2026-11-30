@@ -16,14 +16,23 @@ export default defineConfig({
     "/reviews": "/community",
     "/programs": "/events",
     "/blog": "/resources",
+    "/events/meetup-2026": {
+      status: 301,
+      destination: "/meetups/meetup-2026",
+    },
+    "/meetup": { status: 301, destination: "/meetups" },
+    "/meetup/meetup-2026": {
+      status: 301,
+      destination: "/meetups/meetup-2026",
+    },
     "/webinars": { status: 301, destination: "/meetups" },
     "/webinars/next-webinar": {
       status: 301,
-      destination: "/meetup/getting-started-with-gohighlevel",
+      destination: "/meetups/getting-started-with-gohighlevel",
     },
-    "/meetups/getting-started-with-gohighlevel": {
+    "/meetup/getting-started-with-gohighlevel": {
       status: 301,
-      destination: "/meetup/getting-started-with-gohighlevel",
+      destination: "/meetups/getting-started-with-gohighlevel?from=meetup",
     },
   },
   image: { service: sharpImageService() },

@@ -4,7 +4,7 @@
 // the confirmed facts from `lastEvent`.
 import Button from "./Button.astro";
 import Photo from "./Photo.astro";
-import { lastEvent, photos } from "../../data/community";
+import { lastEvent } from "../../data/community";
 
 const date = new Date(`${lastEvent.date}T00:00:00Z`);
 const month = date.toLocaleString("en-GB", { month: "short", timeZone: "UTC" });
@@ -80,7 +80,7 @@ const faces = [
         </div>
         <div>
           <dt>Photos</dt>
-          <dd>{photos.length} photos</dd>
+          <dd>{lastEvent.photoCount} photos</dd>
         </div>
       </dl>
       <Button

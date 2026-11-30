@@ -1,12 +1,15 @@
 ---
 import Layout from "../../layouts/CommunityLayout.astro";
 import PageIntro from "../../components/community/PageIntro.astro";
+import Photo from "../../components/community/Photo.astro";
 import { Image } from "astro:assets";
 import Button from "../../components/community/Button.astro";
+import { lastEvent, photos } from "../../data/community";
 import { formatMeetupDate, meetups } from "../../data/meetups";
 
 const description =
   "Meet the GHL Bangladesh community, learn practical HighLevel skills, and bring your questions.";
+const galleryCover = photos.find((photo) => photo.name === lastEvent.photo);
 
 const groups = [
   {
@@ -19,8 +22,9 @@ const groups = [
     id: "past-meetups",
     title: "Past meetups",
     entries: meetups.filter((meetup) => meetup.status === "completed"),
+    gallery: lastEvent,
   },
-].filter(({ entries, empty }) => entries.length > 0 || Boolean(empty));
+];
 ---
 
 <Layout title="Community Meetups — GHL Bangladesh" description={description}>
@@ -34,10 +38,10 @@ const groups = [
 
   <div class="wrap meetup-list">
     {
-      groups.map(({ id, title, entries, empty }) => (
+      groups.map(({ id, title, entries, empty, gallery }) => (
         <section aria-labelledby={id}>
           <h2 id={id}>{title}</h2>
-          {entries.length ? (
+          {entries.length || gallery ? (
             <div class="meetup-cards">
               {entries.map((meetup) => (
                 <article class="meetup-card">
@@ -66,12 +70,34 @@ const groups = [
                       variant="outline"
                       icon="right"
                       label="View meetup details"
-                      href={`/meetup/${meetup.slug}`}
+                      href={`/meetups/${meetup.slug}`}
                       aria-label={`View meetup details for ${meetup.title}`}
                     />
                   </div>
                 </article>
               ))}
+              {gallery && (
+                <article class="meetup-card">
+                  <Photo
+                    name={gallery.photo}
+                    alt={galleryCover?.alt ?? ""}
+                    sizes="(max-width: 720px) 90vw, (max-width: 1360px) 45vw, 615px"
+                  />
+                  <div class="meetup-card-copy">
+                    <p class="meetup-date">
+                      <time datetime={gallery.date}>{gallery.dateLabel}</time>
+                    </p>
+                    <h3>{gallery.name}</h3>
+                    <p>{gallery.photoCount} photos from the meetup.</p>
+                    <Button
+                      variant="outline"
+                      icon="right"
+                      label="View photo gallery"
+                      href={gallery.galleryUrl}
+                    />
+                  </div>
+                </article>
+              )}
             </div>
           ) : (
             <p class="meetup-empty">{empty}</p>

@@ -1,0 +1,355 @@
+---
+import type { GetStaticPaths } from "astro";
+import Layout from "../../layouts/CommunityLayout.astro";
+import PageIntro from "../../components/community/PageIntro.astro";
+import Button from "../../components/community/Button.astro";
+import MemberCard from "../../components/community/MemberCard.astro";
+import { groupUrl } from "../../data/community";
+import { formatWebinarDate, webinars } from "../../data/webinars";
+
+export const getStaticPaths = (() =>
+  webinars.map((webinar) => ({
+    params: { slug: webinar.slug },
+    props: { webinar },
+  }))) satisfies GetStaticPaths;
+
+const { webinar } = Astro.props;
+const completed = webinar.status === "completed";
+const dateOnly = webinar.startsAt && !webinar.startsAt.includes("T");
+const registrationUrl = completed ? undefined : webinar.registrationUrl;
+---
+
+<Layout
+  title={`${webinar.title} — GHL Bangladesh`}
+  description={webinar.summary}
+  floatingHeader
+>
+  <PageIntro title={webinar.title} lead={webinar.summary} />
+
+  <div class="wrap webinar-detail">
+    <div class="webinar-copy">
+      <h2>About the webinar</h2>
+      {webinar.description.map((paragraph) => <p>{paragraph}</p>)}
+      {
+        webinar.topics?.length && (
+          <section aria-labelledby="webinar-topics-heading">
+            <h2 id="webinar-topics-heading">What we’ll cover</h2>
+            <ul class="webinar-topics">
+              {webinar.topics.map((topic) => (
+                <li>{topic}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </div>
+
+    <aside class="webinar-info" aria-labelledby="webinar-info-heading">
+      <h2 id="webinar-info-heading">Event details</h2>
+      <dl>
+        {
+          (webinar.startsAt || !completed) && (
+            <div>
+              <dt>{dateOnly ? "Date" : "Date and time"}</dt>
+              <dd>
+                {webinar.startsAt ? (
+                  <time datetime={webinar.startsAt}>
+                    {formatWebinarDate(webinar.startsAt)}
+                  </time>
+                ) : (
+                  "To be announced"
+                )}
+              </dd>
+            </div>
+          )
+        }
+        {
+          dateOnly && !completed && (
+            <div>
+              <>
+                <dt>Start time</dt>
+                <dd>To be announced</dd>
+              </>
+            </div>
+          )
+        }
+        {
+          webinar.duration && (
+            <div>
+              <dt>Duration</dt>
+              <dd>{webinar.duration}</dd>
+            </div>
+          )
+        }
+        <div><dt>Location</dt><dd>Online</dd></div>
+        <div><dt>Organizer</dt><dd>GHL Bangladesh</dd></div>
+      </dl>
+      {
+        completed ? (
+          <p>This webinar has ended.</p>
+        ) : registrationUrl ? (
+          <Button
+            href={registrationUrl}
+            label="Register for webinar"
+            size="sm"
+            data-webinar-register
+            aria-haspopup="dialog"
+            aria-controls="webinar-registration"
+          />
+        ) : (
+          <Button
+            href={groupUrl}
+            icon="facebook"
+            label="Get Facebook updates"
+            size="sm"
+          />
+        )
+      }
+    </aside>
+    {
+      webinar.speakers?.length && (
+        <section
+          class="webinar-people"
+          aria-labelledby="webinar-speakers-heading"
+        >
+          <h2 id="webinar-speakers-heading">Speakers</h2>
+          <div class="webinar-speaker-cards">
+            {webinar.speakers.map((speaker) => (
+              <MemberCard member={speaker} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+    {
+      webinar.host && (
+        <section class="webinar-people" aria-labelledby="webinar-host-heading">
+          <h2 id="webinar-host-heading">Host</h2>
+          <div class="webinar-host-card">
+            <MemberCard member={webinar.host} />
+          </div>
+        </section>
+      )
+    }
+  </div>
+
+  {
+    registrationUrl && (
+      <dialog
+        id="webinar-registration"
+        aria-labelledby="registration-title"
+        aria-describedby="registration-webinar"
+      >
+        <div class="registration-panel">
+          <div class="registration-header">
+            <div>
+              <h2 id="registration-title">Register for webinar</h2>
+              <p id="registration-webinar">{webinar.title}</p>
+            </div>
+            <form method="dialog">
+              <button
+                type="submit"
+                class="registration-close"
+                aria-label="Close registration"
+                autofocus
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+            </form>
+          </div>
+          <iframe class="registration-form" title="Webinar registration form" />
+          <p class="registration-fallback">
+            <a href={registrationUrl} target="_blank" rel="noopener noreferrer">
+              Open form in a new tab
+            </a>
+          </p>
+        </div>
+      </dialog>
+    )
+  }
+
+  <script>
+    const trigger = document.querySelector<HTMLAnchorElement>(
+      "[data-webinar-register]",
+    );
+    const dialog = document.querySelector<HTMLDialogElement>(
+      "#webinar-registration",
+    );
+    const frame = dialog?.querySelector("iframe");
+
+    if (trigger && dialog && frame && typeof dialog.showModal === "function") {
+      trigger.addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+          return;
+        event.preventDefault();
+        dialog.showModal();
+        if (!frame.hasAttribute("src")) frame.src = trigger.href;
+      });
+      dialog.addEventListener("close", () =>
+        trigger.focus({ preventScroll: true }),
+      );
+    }
+  </script>
+</Layout>
+
+<style>
+  :global(html:has(#webinar-registration[open])) {
+    overflow: hidden;
+  }
+  #webinar-registration {
+    --dialog-gutter: clamp(12px, 3vw, 28px);
+    width: min(680px, calc(100% - 2 * var(--dialog-gutter)));
+    height: min(780px, calc(100dvh - 2 * var(--dialog-gutter)));
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 24px 80px rgb(0 0 0 / 30%);
+  }
+  #webinar-registration::backdrop {
+    background: rgb(3 16 29 / 75%);
+  }
+  #webinar-registration::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--grad);
+  }
+  .registration-panel {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: clamp(12px, 2vh, 18px);
+    height: 100%;
+    padding: clamp(16px, 3.4vw, 28px);
+  }
+  .registration-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .registration-header h2 {
+    font-size: clamp(20px, 4vw, 28px);
+  }
+  .registration-header p {
+    margin-top: 4px;
+    color: var(--ink-2);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+  .registration-close {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper-2);
+    color: var(--ink);
+    font-size: 24px;
+    cursor: pointer;
+  }
+  .registration-close:hover {
+    background: var(--ink);
+    color: var(--card);
+  }
+  .registration-form {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+  }
+  .registration-fallback {
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: right;
+  }
+  .registration-fallback a {
+    color: var(--ink-2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .webinar-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+    gap: clamp(28px, 6vw, 100px);
+    padding-block: clamp(48px, 7vw, 112px);
+  }
+  .webinar-copy h2,
+  .webinar-people h2 {
+    margin-bottom: 12px;
+    font-size: clamp(30px, 4vw, 52px);
+  }
+  .webinar-copy section {
+    margin-top: 28px;
+  }
+  .webinar-speaker-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr));
+    gap: 16px;
+    max-width: 576px;
+    margin-top: 16px;
+  }
+  .webinar-host-card {
+    max-width: 280px;
+    margin-top: 16px;
+  }
+  .webinar-copy p,
+  .webinar-topics,
+  .webinar-info dt {
+    color: var(--ink-2);
+  }
+  .webinar-topics {
+    display: grid;
+    gap: 8px;
+    padding-inline-start: 1.3em;
+    list-style: disc;
+  }
+  .webinar-info {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(22px, 3.4vw, 42px);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) + 8px);
+  }
+  .webinar-info::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: var(--grad);
+  }
+  .webinar-info h2 {
+    font-size: clamp(23px, 2.5vw, 32px);
+  }
+  .webinar-info dl {
+    margin: 14px 0 24px;
+  }
+  .webinar-info dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    padding-block: 10px;
+  }
+  .webinar-info dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  @media (max-width: 840px) {
+    .webinar-detail {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

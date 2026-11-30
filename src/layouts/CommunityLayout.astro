@@ -9,18 +9,21 @@ interface Props {
   description?: string;
   socialImage?: string;
   socialImageAlt?: string;
+  floatingHeader?: boolean;
 }
 const {
   title = "HighLevel Bangladesh | Community, Meetups & Workshops",
   description = "Connect with the HighLevel community in Bangladesh. Learn through meetups and workshops with chapter leader Mehedi Sharif.",
   socialImage = "/images/community/ghl-bangladesh-og.jpg",
   socialImageAlt = "GHL Bangladesh — HighLevel community in Bangladesh",
+  floatingHeader = false,
 } = Astro.props;
 const home = Astro.url.pathname === "/";
 const nav = [
   ["Community", home ? "#community" : "/#community"],
   ["Members", "/members"],
   ["Events", "/events"],
+  ["Webinars", "/webinars"],
   ["Resources", "/resources"],
   ["Volunteers", "/volunteers"],
 ];
@@ -91,7 +94,12 @@ const socialImageUrl = new URL(socialImage, canonical).href;
   ><body class={home ? "home" : "inner-page"}>
     <a class="skip-link" href="#main">Skip to content</a>
     {home && <div class="scroll-progress" aria-hidden="true" />}
-    <header class="site-header">
+    <header
+      class:list={[
+        "site-header",
+        { "site-header--floating": home || floatingHeader },
+      ]}
+    >
       <div class="wrap header-inner">
         <Logo /><nav class="desktop-nav" aria-label="Main navigation">
           {nav.map(([label, href]) => <a href={href}>{label}</a>)}
@@ -163,22 +171,25 @@ const socialImageUrl = new URL(socialImage, canonical).href;
       const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
       const nav = document.querySelector<HTMLElement>("#mobile-nav");
       const isHome = document.body.classList.contains("home");
+      const hasFloatingHeader = header?.classList.contains(
+        "site-header--floating",
+      );
       const root = document.documentElement;
 
-      // Homepage header: frosted after 40px, slides away while scrolling down past
-      // the hero and comes back on the first scroll up. The progress bar fills as
-      // the page is read.
+      // The floating header frosts after 40px and returns when scrolling up.
       let lastY = window.scrollY;
       let ticking = false;
       const paint = () => {
         ticking = false;
         const y = window.scrollY;
         const menuOpen = !!nav && !nav.hidden;
-        if (isHome && header) {
+        if (hasFloatingHeader && header) {
           header.classList.toggle("scrolled", menuOpen || y > 40);
           if (menuOpen || y <= 500 || y < lastY - 4)
             header.classList.remove("away");
           else if (y > lastY + 4) header.classList.add("away");
+        }
+        if (isHome) {
           const max = root.scrollHeight - window.innerHeight;
           root.style.setProperty("--sp", max > 0 ? (y / max).toFixed(4) : "0");
         }
@@ -203,7 +214,7 @@ const socialImageUrl = new URL(socialImage, canonical).href;
         if (nav) nav.hidden = !open;
         document.body.style.overflow = open ? "hidden" : "";
         header?.classList.toggle("menu-open", open);
-        if (isHome)
+        if (hasFloatingHeader)
           header?.classList.toggle("scrolled", open || window.scrollY > 40);
         if (open) header?.classList.remove("away");
       }

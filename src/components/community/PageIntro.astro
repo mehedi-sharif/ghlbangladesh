@@ -1,7 +1,5 @@
 ---
-// Opening banner of an inner page, built like the homepage hero: a meetup
-// photo under the same navy veil, the header floating on top, and a large
-// title with an optional glass label and round flag. Centred.
+// Opening banner for inner pages, with an optional photo under a navy veil.
 import Photo from "./Photo.astro";
 
 interface Props {
@@ -11,7 +9,7 @@ interface Props {
   accent?: string;
   lead?: string;
   // meetup photo from public/images/community (name without size suffix)
-  photo: string;
+  photo?: string;
   // which part of the photo stays in view (CSS object-position)
   focus?: string;
 }
@@ -19,9 +17,17 @@ const { kicker, title, accent, lead, photo, focus = "center" } = Astro.props;
 ---
 
 <section class="page-intro on-dark" aria-labelledby="page-intro-title">
-  <div class="page-intro-media" aria-hidden="true" style={`--focus: ${focus}`}>
-    <Photo name={photo} alt="" eager sizes="100vw" />
-  </div>
+  {
+    photo && (
+      <div
+        class="page-intro-media"
+        aria-hidden="true"
+        style={`--focus: ${focus}`}
+      >
+        <Photo name={photo} alt="" eager sizes="100vw" />
+      </div>
+    )
+  }
   <div class="wrap page-intro-inner">
     {
       kicker && (
@@ -50,12 +56,13 @@ const { kicker, title, accent, lead, photo, focus = "center" } = Astro.props;
     {lead && <p>{lead}</p>}
     <slot />
   </div>
-  <span class="scroll-cue" aria-hidden="true">Scroll</span>
 </section>
 
 <style>
-  /* the header floats over the photo, as on the homepage */
-  :global(.inner-page:has(.page-intro) .site-header) {
+  /* the header floats over the banner, as on the homepage */
+  :global(
+    .inner-page:has(.page-intro) .site-header:not(.site-header--floating)
+  ) {
     position: absolute;
     inset: 0 0 auto 0;
     background: transparent;
@@ -95,11 +102,10 @@ const { kicker, title, accent, lead, photo, focus = "center" } = Astro.props;
   }
   /* navy veil: darkest behind the text, lighter towards the edges, so the
      photo shows around the title; dark again at the top for the header */
-  .page-intro::before {
+  .page-intro-media::after {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: -1;
     background:
       radial-gradient(
         58% 62% at 50% 56%,

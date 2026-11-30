@@ -279,7 +279,8 @@ p + p {
 .home section {
   scroll-margin-top: 70px;
 }
-.home .wrap {
+.home .wrap,
+.site-header--floating .header-inner {
   width: 100%;
   max-width: 1240px;
   padding-inline: clamp(16px, 4vw, 40px);
@@ -513,8 +514,7 @@ p + p {
   }
 }
 
-/* header: navy bar on inner pages; on the homepage it floats over the video,
-   turns frosted navy after the first scroll and tucks away while scrolling down */
+/* The floating header turns frosted navy on scroll and tucks away on scroll down. */
 .site-header {
   position: relative;
   z-index: 50;
@@ -527,25 +527,24 @@ p + p {
     padding 0.3s ease,
     transform 0.45s var(--ease);
 }
-.home .site-header {
+.site-header--floating {
   position: fixed;
   inset: 0 0 auto 0;
   background: transparent;
 }
-.home .site-header.scrolled {
+.site-header--floating.scrolled {
   background: rgba(6, 29, 48, 0.82);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   backdrop-filter: blur(16px) saturate(140%);
   box-shadow: 0 1px 0 var(--line-dark);
   padding: 10px 0;
 }
-.home .site-header.away {
+.site-header--floating.away {
   transform: translateY(-110%);
 }
 /* The open mobile menu is a fixed child of the header. A backdrop filter or a
    transform on the header would shrink it to the header box, so both are off. */
-.site-header.menu-open,
-.home .site-header.menu-open {
+.site-header.menu-open {
   background: var(--navy);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -842,21 +841,6 @@ p + p {
 .hero-bottom p strong {
   color: #fff;
   font-weight: 500;
-}
-.scroll-cue {
-  position: absolute;
-  right: clamp(16px, 4vw, 40px);
-  bottom: 28px;
-  writing-mode: vertical-rl;
-  font-size: 11px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--on-dark-2);
-}
-@media (max-width: 700px) {
-  .scroll-cue {
-    display: none;
-  }
 }
 .js .hero-content > * {
   animation: rise 1s var(--ease) both;

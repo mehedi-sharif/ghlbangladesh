@@ -1,0 +1,149 @@
+---
+import Layout from "../../layouts/CommunityLayout.astro";
+import PageIntro from "../../components/community/PageIntro.astro";
+import { Image } from "astro:assets";
+import Button from "../../components/community/Button.astro";
+import { formatWebinarDate, webinars } from "../../data/webinars";
+
+const description =
+  "Join the GHL Bangladesh community for two online webinars every month, with practical HighLevel sessions and live Q&A.";
+
+const groups = [
+  {
+    id: "upcoming-webinars",
+    title: "Upcoming webinars",
+    entries: webinars.filter((webinar) => webinar.status === "upcoming"),
+    empty: "The next webinar dates will be announced here.",
+  },
+  {
+    id: "past-webinars",
+    title: "Past webinars",
+    entries: webinars.filter((webinar) => webinar.status === "completed"),
+  },
+].filter(({ entries, empty }) => entries.length > 0 || Boolean(empty));
+---
+
+<Layout title="Online Webinars — GHL Bangladesh" description={description}>
+  <PageIntro
+    title="Online"
+    accent="webinars"
+    lead={description}
+    photo="dsc08501"
+    focus="center 48%"
+  />
+
+  <div class="wrap webinar-list">
+    {
+      groups.map(({ id, title, entries, empty }) => (
+        <section aria-labelledby={id}>
+          <h2 id={id}>{title}</h2>
+          {entries.length ? (
+            <div class="webinar-cards">
+              {entries.map((webinar) => (
+                <article class="webinar-card">
+                  <Image
+                    src={webinar.artwork}
+                    alt={webinar.artworkAlt}
+                    format="webp"
+                    widths={[480, 720, 1000, 1254]}
+                    sizes="(max-width: 720px) 90vw, (max-width: 1360px) 45vw, 615px"
+                  />
+                  <div class="webinar-card-copy">
+                    <p class="webinar-date">
+                      {webinar.startsAt ? (
+                        <time datetime={webinar.startsAt}>
+                          {formatWebinarDate(webinar.startsAt)}
+                        </time>
+                      ) : webinar.status === "upcoming" ? (
+                        "Date to be announced"
+                      ) : (
+                        "Completed"
+                      )}
+                    </p>
+                    <h3>{webinar.title}</h3>
+                    <p>{webinar.summary}</p>
+                    <Button
+                      variant="outline"
+                      icon="right"
+                      label="View webinar details"
+                      href={`/webinars/${webinar.slug}`}
+                      aria-label={`View webinar details for ${webinar.title}`}
+                    />
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p class="webinar-empty">{empty}</p>
+          )}
+        </section>
+      ))
+    }
+  </div>
+</Layout>
+
+<style>
+  .webinar-list {
+    padding-block: clamp(48px, 7vw, 112px);
+  }
+  .webinar-list h2 {
+    font-size: clamp(30px, 4.5vw, 56px);
+  }
+  .webinar-list section + section {
+    margin-top: clamp(40px, 6vw, 80px);
+    padding-top: clamp(32px, 5vw, 60px);
+    border-top: 1px solid var(--line);
+  }
+  .webinar-empty {
+    margin-top: 12px;
+    color: var(--ink-2);
+  }
+  .webinar-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: clamp(20px, 3vw, 36px);
+  }
+  .webinar-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) + 8px);
+    overflow: hidden;
+  }
+  .webinar-card:only-child {
+    grid-column: 1 / -1;
+  }
+  .webinar-card :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .webinar-card-copy {
+    padding: clamp(24px, 3.5vw, 48px);
+  }
+  .webinar-card-copy h3 {
+    margin-top: 12px;
+    font-size: clamp(25px, 3.5vw, 44px);
+  }
+  .webinar-card-copy h3 + p {
+    margin: 12px 0 24px;
+    color: var(--ink-2);
+  }
+  .webinar-date {
+    color: var(--forest);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  @media (min-width: 721px) {
+    .webinar-card:only-child {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: center;
+    }
+  }
+  @media (max-width: 720px) {
+    .webinar-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

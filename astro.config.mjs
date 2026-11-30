@@ -19,7 +19,11 @@ export default defineConfig({
     "/webinars": { status: 301, destination: "/meetups" },
     "/webinars/next-webinar": {
       status: 301,
-      destination: "/meetups/getting-started-with-gohighlevel",
+      destination: "/meetup/getting-started-with-gohighlevel",
+    },
+    "/meetups/getting-started-with-gohighlevel": {
+      status: 301,
+      destination: "/meetup/getting-started-with-gohighlevel",
     },
   },
   image: { service: sharpImageService() },

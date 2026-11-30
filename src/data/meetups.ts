@@ -16,6 +16,7 @@ interface Meetup {
   /** ISO 8601 date, or date and time with an explicit UTC offset. */
   startsAt?: string;
   duration?: string;
+  capacity?: number;
   location?: string;
   registrationUrl?: string;
 }
@@ -63,8 +64,9 @@ export const meetups: Meetup[] = [
     artwork: highLevelForBeginners,
     artworkAlt: "HighLevel for Beginners meetup poster. Limited to 20 people.",
     status: "upcoming",
-    startsAt: "2026-12-03",
     duration: "1 hour",
+    capacity: 20,
+    location: "Online",
     registrationUrl:
       "https://api.megamindcrm.com/widget/form/ZqtA3DIo25841xI4zZDv",
   },

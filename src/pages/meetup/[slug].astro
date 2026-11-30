@@ -15,7 +15,7 @@ export const getStaticPaths = (() =>
 
 const { meetup } = Astro.props;
 const completed = meetup.status === "completed";
-const dateOnly = meetup.startsAt && !meetup.startsAt.includes("T");
+const hasStartTime = meetup.startsAt?.includes("T");
 const registrationUrl = completed ? undefined : meetup.registrationUrl;
 ---
 
@@ -50,7 +50,7 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
         {
           (meetup.startsAt || !completed) && (
             <div>
-              <dt>{dateOnly ? "Date" : "Date and time"}</dt>
+              <dt>{hasStartTime ? "Date and time" : "Date"}</dt>
               <dd>
                 {meetup.startsAt ? (
                   <time datetime={meetup.startsAt}>
@@ -64,7 +64,7 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
           )
         }
         {
-          dateOnly && !completed && (
+          meetup.startsAt && !hasStartTime && !completed && (
             <div>
               <>
                 <dt>Start time</dt>
@@ -81,6 +81,14 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
             </div>
           )
         }
+        {
+          meetup.capacity !== undefined && (
+            <div>
+              <dt>Seats</dt>
+              <dd>{meetup.capacity}</dd>
+            </div>
+          )
+        }
         <div>
           <dt>Location</dt>
           <dd>{meetup.location ?? "To be announced"}</dd>
@@ -94,7 +102,8 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
           <Button
             href={registrationUrl}
             label="Register for meetup"
-            size="sm"
+            size="lg"
+            class="meetup-register"
             data-meetup-register
             aria-haspopup="dialog"
             aria-controls="meetup-registration"
@@ -349,6 +358,15 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
   .meetup-info dd {
     margin: 0;
     font-weight: 600;
+  }
+  .meetup-info :global(.meetup-register) {
+    width: 100%;
+    gap: 12px;
+    padding-inline-start: 20px;
+  }
+  .meetup-info :global(.meetup-register .btn-label) {
+    white-space: normal;
+    line-height: 1.15;
   }
   @media (max-width: 840px) {
     .meetup-detail {

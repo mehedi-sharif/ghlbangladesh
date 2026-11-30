@@ -1,8 +1,8 @@
 import type { ImageMetadata } from "astro";
 import { members, type Member } from "./community";
-import highLevelForBeginners from "../assets/webinars/highlevel-for-beginners.png";
+import highLevelForBeginners from "../assets/meetups/highlevel-for-beginners.png";
 
-interface Webinar {
+interface Meetup {
   slug: string;
   title: string;
   summary: string;
@@ -16,6 +16,7 @@ interface Webinar {
   /** ISO 8601 date, or date and time with an explicit UTC offset. */
   startsAt?: string;
   duration?: string;
+  location?: string;
   registrationUrl?: string;
 }
 
@@ -23,15 +24,15 @@ const mehedi = members.find((member) => member.slug === "mehedi-sharif");
 
 // Keep each entry and its slug after the session. Set its status to "completed"
 // to move it into the archive, and add new sessions as separate entries.
-export const webinars: Webinar[] = [
+export const meetups: Meetup[] = [
   {
-    slug: "next-webinar",
+    slug: "getting-started-with-gohighlevel",
     title: "Getting started with GoHighLevel",
     summary:
       "Find out what GHL is, what to learn first, and how to find your first client.",
     description: [
       "People who are new to HighLevel or curious about it often ask us what it is, how to learn it, and how it can benefit them. We see these questions all the time in the community and in our inboxes.",
-      "That’s why we’re hosting this webinar. We’ll talk about how HighLevel works, how its ecosystem fits together, and where to start learning. If you’re switching from another industry or you’ve started learning from friends and want to build a career with HighLevel, this session is for you. Join us and let’s grow together.",
+      "That’s why we’re hosting this meetup. We’ll talk about how HighLevel works, how its ecosystem fits together, and where to start learning. If you’re switching from another industry or you’ve started learning from friends and want to build a career with HighLevel, this session is for you. Join us and let’s grow together.",
     ],
     topics: [
       "What is GHL?",
@@ -40,7 +41,7 @@ export const webinars: Webinar[] = [
       "How do you find your first client?",
     ],
     speakers: [1, 2].map((number) => ({
-      slug: `next-webinar-speaker-${number}`,
+      slug: `getting-started-with-gohighlevel-speaker-${number}`,
       name: "To be announced",
       role: "",
       about: "",
@@ -60,16 +61,14 @@ export const webinars: Webinar[] = [
       alt: "Mehedi Sharif",
     },
     artwork: highLevelForBeginners,
-    artworkAlt: "HighLevel for Beginners webinar poster. Limited to 20 people.",
+    artworkAlt: "HighLevel for Beginners meetup poster. Limited to 20 people.",
     status: "upcoming",
     startsAt: "2026-12-03",
     duration: "1 hour",
-    registrationUrl:
-      "https://api.megamindcrm.com/widget/form/ZqtA3DIo25841xI4zZDv",
   },
 ];
 
-export function formatWebinarDate(startsAt: string) {
+export function formatMeetupDate(startsAt: string) {
   const hasTime = startsAt.includes("T");
   const date = new Intl.DateTimeFormat("en-BD", {
     dateStyle: "medium",

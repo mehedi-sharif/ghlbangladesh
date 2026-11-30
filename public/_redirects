@@ -7,3 +7,5 @@
 /programs/* /events 301
 /blog /resources 301
 /blog/* /resources 301
+/webinars /meetups 301
+/webinars/next-webinar /meetups/getting-started-with-gohighlevel 301

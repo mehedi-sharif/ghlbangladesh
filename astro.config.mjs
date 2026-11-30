@@ -16,6 +16,11 @@ export default defineConfig({
     "/reviews": "/community",
     "/programs": "/events",
     "/blog": "/resources",
+    "/webinars": { status: 301, destination: "/meetups" },
+    "/webinars/next-webinar": {
+      status: 301,
+      destination: "/meetups/getting-started-with-gohighlevel",
+    },
   },
   image: { service: sharpImageService() },
   vite: { plugins: [tailwindcss()] },

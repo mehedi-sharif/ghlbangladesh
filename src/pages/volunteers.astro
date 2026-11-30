@@ -1,31 +1,14 @@
 ---
 import Layout from "../layouts/CommunityLayout.astro";
 import PageIntro from "../components/community/PageIntro.astro";
-import Button from "../components/community/Button.astro";
 import Photo from "../components/community/Photo.astro";
-import Join from "../components/community/Join.astro";
-import { groupUrl, photos, volunteerRoles } from "../data/community";
+import { photos, volunteerRoles } from "../data/community";
 
 const roles = volunteerRoles.map((role) => ({
   ...role,
   caption: photos.find((photo) => photo.name === role.photo)?.caption ?? "",
 }));
 const pad = (n: number) => String(n).padStart(2, "0");
-
-const steps = [
-  {
-    title: "Join the community",
-    text: "Follow the HighLevel Bangladesh Facebook group for updates.",
-  },
-  {
-    title: "Roles are announced",
-    text: "We’ll share the available roles and how to get involved when opportunities open.",
-  },
-  {
-    title: "Help at a meetup",
-    text: "Pick a role that suits you and help make the next conversation happen.",
-  },
-];
 ---
 
 <Layout
@@ -110,35 +93,12 @@ const steps = [
     </div>
   </section>
 
-  <!-- How it works: the three rising arrows of the logo, as on the homepage -->
-  <section class="volunteer-steps" aria-labelledby="steps-heading">
-    <div class="wrap">
-      <div class="steps-head reveal">
-        <div>
-          <span class="kicker">How it works</span>
-          <h2 id="steps-heading">Three steps to get involved.</h2>
-        </div>
-        <div class="steps-action">
-          <Button label="Get community updates" href={groupUrl} />
-          <p>Volunteer sign-up isn’t open yet.</p>
-        </div>
-      </div>
-      <ol class="steps reveal" role="list">
-        {
-          steps.map((step, index) => (
-            <li class="step">
-              <span class="step-eyebrow">Step {index + 1}</span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-              <span class="rise" aria-hidden="true" />
-            </li>
-          ))
-        }
-      </ol>
+  <section class="wrap volunteer-signup" aria-labelledby="signup-heading">
+    <div class="signup-panel">
+      <h2 id="signup-heading">Volunteer sign-up</h2>
+      <p>We’ll open the volunteer form soon.</p>
     </div>
   </section>
-
-  <Join />
 </Layout>
 
 <script>
@@ -234,8 +194,7 @@ const steps = [
   }
 
   /* section headings: 72px on desktop, like the homepage */
-  .roles-head h2,
-  .steps-head h2 {
+  .roles-head h2 {
     margin-top: 18px;
     font-size: clamp(38px, 5vw, 72px);
     line-height: 1.04;
@@ -431,109 +390,22 @@ const steps = [
     display: none;
   }
 
-  /* how it works: each step stands on a taller arrow than the one before */
-  .volunteer-steps {
-    padding: clamp(56px, 7vw, 100px) 0 clamp(72px, 9vw, 130px);
+  .volunteer-signup {
+    padding-bottom: clamp(56px, 7vw, 100px);
   }
-  .steps-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 28px 48px;
+  .signup-panel {
+    padding: clamp(28px, 5vw, 64px);
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) + 8px);
+    background: var(--card);
   }
-  .steps-action {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+  .signup-panel h2 {
+    font-size: clamp(28px, 4vw, 52px);
+    line-height: 1.08;
   }
-  .steps-action p {
-    margin: 0;
-    font-size: 14px;
-    color: var(--ink-3);
-  }
-  .steps {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(20px, 4vw, 64px);
-    align-items: end;
-    margin: clamp(40px, 4.5vw, 64px) 0 0;
-    padding: 0;
-    list-style: none;
-    border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
-  }
-  .step {
-    --accent: var(--yellow);
-    --accent-ink: #8a6d00;
-    --h: clamp(64px, 7vw, 104px);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .step:nth-child(2) {
-    --accent: var(--blue);
-    --accent-ink: #1279b0;
-    --h: clamp(104px, 11.5vw, 170px);
-  }
-  .step:nth-child(3) {
-    --accent: var(--green);
-    --accent-ink: #06873a;
-    --h: clamp(144px, 16vw, 236px);
-  }
-  :global(:root[data-theme="dark"]) .step {
-    --accent-ink: var(--accent);
-  }
-  .step-eyebrow {
-    margin-bottom: 12px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent-ink);
-  }
-  .step h3 {
-    margin-bottom: 12px;
-    font-size: clamp(22px, 2.2vw, 32px);
-    line-height: 1.1;
-  }
-  .step p {
-    margin: 0;
-    max-width: 330px;
+  .signup-panel p {
+    margin: 12px 0 0;
     color: var(--ink-2);
-    font-size: 15.5px;
-  }
-  .rise {
-    --hd: clamp(31px, 3.43vw, 47px);
-    display: block;
-    margin-top: 32px;
-    width: clamp(64px, 7vw, 96px);
-    height: var(--h);
-    background: var(--accent);
-    clip-path: polygon(
-      50% 0,
-      100% var(--hd),
-      71.5% var(--hd),
-      71.5% 100%,
-      28.5% 100%,
-      28.5% var(--hd),
-      0 var(--hd)
-    );
-    transform-origin: bottom;
-    transition: transform 1.1s var(--ease);
-  }
-  :global(.js) .steps .rise {
-    transform: scaleY(0);
-  }
-  :global(.js) .steps:global(.in) .rise {
-    transform: none;
-  }
-  :global(.js) .steps:global(.in) .step:nth-child(2) .rise {
-    transition-delay: 0.15s;
-  }
-  :global(.js) .steps:global(.in) .step:nth-child(3) .rise {
-    transition-delay: 0.3s;
   }
 
   @media (max-width: 960px) {
@@ -584,59 +456,6 @@ const steps = [
       grid-column: 2;
       justify-self: start;
       margin-top: 6px;
-    }
-  }
-  /* on phones the arrows lie down and point at the text */
-  @media (max-width: 760px) {
-    .steps {
-      grid-template-columns: 1fr;
-      gap: 0;
-      border-bottom: 0;
-      border-left: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
-    }
-    .step {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      column-gap: 20px;
-      padding: 22px 0;
-    }
-    .rise {
-      grid-column: 1;
-      grid-row: 1 / 4;
-      margin: 0;
-      width: var(--h);
-      height: 44px;
-      align-self: center;
-      transform-origin: left;
-      clip-path: polygon(
-        100% 50%,
-        calc(100% - 30px) 0,
-        calc(100% - 30px) 30%,
-        0 30%,
-        0 70%,
-        calc(100% - 30px) 70%,
-        calc(100% - 30px) 100%
-      );
-    }
-    .step {
-      --h: 44px;
-    }
-    .step:nth-child(2) {
-      --h: 68px;
-    }
-    .step:nth-child(3) {
-      --h: 92px;
-    }
-    .step-eyebrow,
-    .step h3,
-    .step p {
-      grid-column: 2;
-    }
-    :global(.js) .steps .rise {
-      transform: scaleX(0);
-    }
-    :global(.js) .steps:global(.in) .rise {
-      transform: none;
     }
   }
 </style>

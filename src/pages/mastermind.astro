@@ -298,11 +298,8 @@ const benefits = [
       <div class="intro-actions">
         <p class="mastermind-status">{mastermindStatus}</p>
         <Button
-          href={applicationUrl}
+          href="#founding-membership"
           label="Apply for Membership"
-          data-membership-open
-          aria-haspopup="dialog"
-          aria-controls="membership-dialog"
         />
       </div>
     </PageIntro>
@@ -421,8 +418,10 @@ const benefits = [
         </p>
         <div class="package-details">
           <h3>Founding Member Package</h3>
+          <p class="regular-price">Regular price: <s>$497 / year</s></p>
           <p class="price"><strong>$197</strong> <span>/ year</span></p>
-          <p>Limited to 20 founding members.</p>
+          <p class="founding-offer">Special price for the first 10 members.</p>
+          <p>After the first 10, membership is $497 / year. Limited to 20 founding members.</p>
         </div>
         <Button
           href={applicationUrl}
@@ -754,6 +753,11 @@ const benefits = [
 
   .package-summary :global(.btn) {
     margin-top: 20px;
+  }
+
+  .package .founding-offer {
+    color: #8ee6b0;
+    font-weight: 700;
   }
 
   .package .price {

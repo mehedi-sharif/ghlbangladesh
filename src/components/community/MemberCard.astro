@@ -7,9 +7,10 @@ interface Props {
   member: Member;
   accent?: "green" | "blue" | "yellow";
   sampleLabel?: string;
+  verificationStyle?: "label" | "icon";
 }
 
-const { member, accent = "green", sampleLabel = "Sample" } = Astro.props;
+const { member, accent = "green", sampleLabel = "Sample", verificationStyle = "label" } = Astro.props;
 const {
   name,
   role,
@@ -87,9 +88,9 @@ const sampleLabelId = `member-sample-${member.slug}`;
     }
   </div>
   <div class="member-body">
-    <h3 class="member-name" id={headingId}>{name}</h3>
+    <div class="member-name-line"><h3 class="member-name" id={headingId}>{name}</h3>{verified && !sample && verificationStyle === "icon" && <span class="verified-icon" tabindex="0" aria-label="Verified member"><LuCheck size={13} strokeWidth={3} aria-hidden="true" /><span class="verification-tooltip" role="tooltip">Verified member</span></span>}</div>
     {
-      verified && !sample && (
+      verified && !sample && verificationStyle === "label" && (
         <span class="member-verified">
           <span class="member-verified-mark" aria-hidden="true">
             <LuCheck size={12} strokeWidth={2.75} focusable="false" />
@@ -362,4 +363,8 @@ const sampleLabelId = `member-sample-${member.slug}`;
       transition: none;
     }
   }
+</style>
+
+<style>
+.member-name-line{display:flex;align-items:center;gap:8px}.verified-icon{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 19px;width:19px;height:19px;border-radius:50%;background:#0bce55;color:#052716;cursor:help}.verification-tooltip{position:absolute;bottom:calc(100% + 9px);right:0;background:var(--navy);color:white;font-size:11px;font-weight:500;line-height:1.4;padding:7px 10px;border-radius:6px;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;z-index:5}.verified-icon:hover .verification-tooltip,.verified-icon:focus .verification-tooltip{opacity:1;visibility:visible}.verified-icon:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 </style>

@@ -57,9 +57,8 @@
     sans-serif;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-/* Dark theme: picked with the switch in the header (data-theme on <html>, set
-   before the page is drawn) or, until a choice is made, the device setting.
-   The second block covers visitors without JavaScript. */
+/* The theme follows the device setting. The media query is the fallback
+   when JavaScript cannot set data-theme. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #081520;
@@ -569,50 +568,6 @@ p + p {
   display: flex;
   align-items: center;
   gap: 12px;
-}
-/* light / dark switch: shows the sun in dark mode and the moon in light mode */
-.theme-toggle {
-  display: none;
-  place-items: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 50%;
-  border: 1px solid var(--line-dark);
-  background: rgba(255, 255, 255, 0.07);
-  color: #fff;
-  cursor: pointer;
-  transition:
-    background 0.2s,
-    border-color 0.2s;
-}
-.js .theme-toggle {
-  display: grid;
-}
-.theme-toggle:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.3);
-}
-.theme-toggle svg {
-  grid-area: 1 / 1;
-  width: 18px;
-  height: 18px;
-  transition:
-    transform 0.45s var(--ease),
-    opacity 0.3s ease;
-}
-.theme-toggle .icon-sun {
-  opacity: 0;
-  transform: rotate(-90deg) scale(0.6);
-}
-:root[data-theme="dark"] .theme-toggle .icon-sun {
-  opacity: 1;
-  transform: none;
-}
-:root[data-theme="dark"] .theme-toggle .icon-moon {
-  opacity: 0;
-  transform: rotate(90deg) scale(0.6);
 }
 .desktop-nav {
   justify-self: center;

@@ -1,6 +1,6 @@
 import type { ImageMetadata } from "astro";
 import { members, type Member } from "./community";
-import highLevelForBeginners from "../assets/meetups/highlevel-for-beginners.png";
+import hasibAshadGuest from "../assets/meetups/hasib-ashad-guest.png";
 
 interface Meetup {
   slug: string;
@@ -8,7 +8,12 @@ interface Meetup {
   summary: string;
   description: string[];
   topics?: string[];
-  speakers?: Member[];
+  guest?: {
+    name: string;
+    role: string;
+    bio: string;
+    youtubeUrl: string;
+  };
   host?: Member;
   artwork: ImageMetadata;
   artworkAlt: string;
@@ -30,7 +35,7 @@ export const meetups: Meetup[] = [
     slug: "getting-started-with-gohighlevel",
     title: "Getting started with GoHighLevel",
     summary:
-      "Find out what GHL is, what to learn first, and how to find your first client.",
+      "Join guest Hasib Ashad to learn what GHL is, what to study first, and how to find your first client.",
     description: [
       "People who are new to HighLevel or curious about it often ask us what it is, how to learn it, and how it can benefit them. We see these questions all the time in the community and in our inboxes.",
       "That’s why we’re hosting this meetup. We’ll talk about how HighLevel works, how its ecosystem fits together, and where to start learning. If you’re switching from another industry or you’ve started learning from friends and want to build a career with HighLevel, this session is for you. Join us and let’s grow together.",
@@ -41,13 +46,12 @@ export const meetups: Meetup[] = [
       "How can you learn it?",
       "How do you find your first client?",
     ],
-    speakers: [1, 2].map((number) => ({
-      slug: `getting-started-with-gohighlevel-speaker-${number}`,
-      name: "To be announced",
-      role: "",
-      about: "",
-      links: [],
-    })),
+    guest: {
+      name: "Hasib Ashad",
+      role: "GHL educator and digital agency owner",
+      bio: "Hasib makes step-by-step videos on GHL setup, automatic lead follow-up, and paid ads.",
+      youtubeUrl: "https://www.youtube.com/@ashhasib",
+    },
     host: mehedi && {
       ...mehedi,
       about: "",
@@ -61,9 +65,11 @@ export const meetups: Meetup[] = [
       focus: "center bottom",
       alt: "Mehedi Sharif",
     },
-    artwork: highLevelForBeginners,
-    artworkAlt: "HighLevel for Beginners meetup poster. Limited to 20 people.",
+    artwork: hasibAshadGuest,
+    artworkAlt:
+      "Hasib Ashad, guest at the GHL Bangladesh online meetup on Friday, December 11 at 9 PM Bangladesh time.",
     status: "upcoming",
+    startsAt: "2026-12-11T21:00:00+06:00",
     duration: "1 hour",
     capacity: 20,
     location: "Online",

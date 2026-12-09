@@ -6,23 +6,27 @@ import EventsPageLast from "../../components/community/EventsPageLast.astro";
 import EventsPageFilmstrip from "../../components/community/EventsPageFilmstrip.astro";
 import EventsPageMoments from "../../components/community/EventsPageMoments.astro";
 import Join from "../../components/community/Join.astro";
+import { meetups } from "../../data/meetups";
+
+const upcomingMeetup = meetups.find((meetup) => meetup.status === "upcoming");
 ---
 
 <Layout title="Meetups & Workshops — HighLevel Bangladesh">
   <PageIntro
     kicker="Meetups & workshops"
-    title="Let’s take the conversation"
-    accent="offline."
-    lead="Come for a new idea. Stay for the connections. Our local meetups bring the community together to learn, ask questions, and share."
+    title="Let’s learn"
+    accent="together."
+    lead="Meet other GHL builders. Learn together, ask questions, and share what works."
     photo="dsc08501"
     focus="center 40%"
   >
     <span class="events-status" slot="status"
-      ><span class="events-dot" aria-hidden="true"></span>Next meetup TBA</span
+      ><span class="events-dot" aria-hidden="true"></span>
+      {upcomingMeetup ? "Upcoming meetup" : "Next meetup TBA"}</span
     >
   </PageIntro>
 
-  <!-- the next meetup as a boarding pass (date and venue not announced yet) -->
+  <!-- the next meetup as a boarding pass -->
   <EventsPageUpcoming />
   <!-- GHL Meetup Bangladesh 2026: group photo, date, organisers -->
   <EventsPageLast />

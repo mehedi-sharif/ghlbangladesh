@@ -2,19 +2,36 @@
 import Button from "./Button.astro";
 import Photo from "./Photo.astro";
 import { groupUrl, lastEvent, nextEvent, photos } from "../../data/community";
+import { formatMeetupDate, meetups } from "../../data/meetups";
 
 const cover = photos.find((photo) => photo.name === lastEvent.photo);
 const date = new Date(`${lastEvent.date}T00:00:00Z`);
 const month = date.toLocaleString("en-GB", { month: "short", timeZone: "UTC" });
 const day = date.getUTCDate();
 const year = date.getUTCFullYear();
+const upcomingMeetup = meetups.find((meetup) => meetup.status === "upcoming");
+const upcomingDate = upcomingMeetup?.startsAt;
+const upcomingPlace = upcomingMeetup
+  ? upcomingMeetup.location
+  : nextEvent.place;
+const upcomingCalendar = upcomingDate
+  ? new Intl.DateTimeFormat("en-BD", {
+      day: "numeric",
+      month: "short",
+      timeZone: "Asia/Dhaka",
+    }).formatToParts(new Date(upcomingDate))
+  : [];
+const upcomingDay = upcomingCalendar.find((part) => part.type === "day")?.value;
+const upcomingMonth = upcomingCalendar.find(
+  (part) => part.type === "month",
+)?.value;
 ---
 
 <section class="events-overview" id="events" aria-labelledby="events-heading">
   <div class="wrap">
     <div class="events-head reveal">
       <span class="kicker">Meetups</span>
-      <h2 id="events-heading">Let’s take the conversation offline.</h2>
+      <h2 id="events-heading">Let’s learn together at our meetups.</h2>
     </div>
 
     <div class="events-grid">
@@ -72,16 +89,35 @@ const year = date.getUTCFullYear();
           <span class="event-badge event-badge-live"
             ><span class="event-pulse" aria-hidden="true"></span>Upcoming meetup</span
           >
-          <div class="event-cal event-cal-tba" aria-hidden="true">
-            <span class="event-cal-top">Date</span><strong>TBA</strong>
+          <div class="event-cal event-cal-ticket" aria-hidden="true">
+            <span class="event-cal-top">{upcomingMonth ?? "Date"}</span><strong
+              >{upcomingDay ?? "TBA"}</strong
+            >
           </div>
-          <h3 id="next-event-title">{nextEvent.title}</h3>
-          <p>{nextEvent.summary}</p>
-          <p class="event-detail">{nextEvent.dateLabel} · {nextEvent.place}</p>
+          <h3 id="next-event-title">
+            {upcomingMeetup?.title ?? nextEvent.title}
+          </h3>
+          <p>{upcomingMeetup?.summary ?? nextEvent.summary}</p>
+          <p class="event-detail">
+            {
+              upcomingDate ? (
+                <time datetime={upcomingDate}>
+                  {formatMeetupDate(upcomingDate)}
+                </time>
+              ) : (
+                nextEvent.dateLabel
+              )
+            }
+            {upcomingPlace && <> · {upcomingPlace}</>}
+          </p>
         </div>
         <div class="ticket-tear" aria-hidden="true"></div>
         <div class="ticket-bottom">
-          <Button size="sm" label="Get event updates" href={groupUrl} />
+          <Button
+            size="sm"
+            label={upcomingMeetup ? "View meetup" : "Get event updates"}
+            href={upcomingMeetup ? `/meetups/${upcomingMeetup.slug}` : groupUrl}
+          />
         </div>
       </article>
     </div>
@@ -301,17 +337,17 @@ const year = date.getUTCFullYear();
       box-shadow: 0 0 0 10px transparent;
     }
   }
-  .event-cal-tba {
+  .event-cal-ticket {
     grid-template-rows: auto 1fr;
     margin-top: 22px;
     background: rgba(255, 255, 255, 0.06);
     border-color: rgba(255, 255, 255, 0.14);
   }
-  .event-cal-tba .event-cal-top {
+  .event-cal-ticket .event-cal-top {
     background: var(--yellow);
     color: var(--navy);
   }
-  .event-cal-tba strong {
+  .event-cal-ticket strong {
     font-size: 22px;
     color: #fff;
   }

@@ -1,11 +1,26 @@
 ---
-// Events page, upcoming events: the next Bangladesh chapter meetup as a navy
-// boarding pass. Its date and venue are not confirmed yet, so the stub shows
-// "TBA" on a split-flap board and the button leads to the Facebook group,
-// where the announcement will be made. Texts come from `nextEvent`.
 import Button from "./Button.astro";
 import BangladeshMap from "./BangladeshMap.astro";
 import { groupUrl, lastEvent, nextEvent } from "../../data/community";
+import { formatMeetupDate, meetups } from "../../data/meetups";
+
+const upcomingMeetup = meetups.find((meetup) => meetup.status === "upcoming");
+const upcomingDate = upcomingMeetup?.startsAt;
+const upcomingPlace = upcomingMeetup
+  ? upcomingMeetup.location
+  : nextEvent.place;
+const showBangladeshFlag = upcomingPlace === nextEvent.place;
+const upcomingCalendar = upcomingDate
+  ? new Intl.DateTimeFormat("en-BD", {
+      day: "numeric",
+      month: "short",
+      timeZone: "Asia/Dhaka",
+    }).formatToParts(new Date(upcomingDate))
+  : [];
+const upcomingDay = upcomingCalendar.find((part) => part.type === "day")?.value;
+const upcomingMonth = upcomingCalendar.find(
+  (part) => part.type === "month",
+)?.value;
 ---
 
 <section class="ep-upcoming" id="upcoming" aria-labelledby="upcoming-title">
@@ -31,15 +46,30 @@ import { groupUrl, lastEvent, nextEvent } from "../../data/community";
           <span class="ticket-badge"
             ><span class="ticket-pulse" aria-hidden="true"></span>Upcoming event</span
           >
-          <span class="ticket-status">Announcement coming soon</span>
+          {
+            !upcomingMeetup && (
+              <span class="ticket-status">Announcement coming soon</span>
+            )
+          }
         </div>
         <h2 id="upcoming-title">
-          Your next local<br />
-          <span class="grad-text"
-            >connection <span class="ticket-nowrap">starts here.</span></span
-          >
+          {
+            upcomingMeetup ? (
+              <span class="grad-text">{upcomingMeetup.title}</span>
+            ) : (
+              <>
+                Your next local
+                <br />
+                <span class="grad-text">
+                  connection <span class="ticket-nowrap">starts here.</span>
+                </span>
+              </>
+            )
+          }
         </h2>
-        <p class="ticket-summary">{nextEvent.summary}</p>
+        <p class="ticket-summary">
+          {upcomingMeetup?.summary ?? nextEvent.summary}
+        </p>
         <div class="ticket-foot">
           <p class="ticket-when">
             <svg
@@ -53,38 +83,64 @@ import { groupUrl, lastEvent, nextEvent } from "../../data/community";
               aria-hidden="true"
               ><rect x="3" y="4.5" width="14" height="12.5" rx="2.5"
               ></rect><path d="M3 8.5h14M7 2.75v3.5M13 2.75v3.5"></path></svg
-            ><span>{nextEvent.dateLabel}</span>
-            <span class="ticket-place"
-              ><span class="ticket-sep">·</span>
-              <span class="flag-mark" aria-hidden="true"></span><span
-                >{nextEvent.place}</span
-              ></span
             >
+            {
+              upcomingDate ? (
+                <time datetime={upcomingDate}>
+                  {formatMeetupDate(upcomingDate)}
+                </time>
+              ) : (
+                <span>{nextEvent.dateLabel}</span>
+              )
+            }
+            {
+              upcomingPlace && (
+                <span class="ticket-place">
+                  <span class="ticket-sep">·</span>
+                  {showBangladeshFlag && (
+                    <span class="flag-mark" aria-hidden="true" />
+                  )}
+                  <span>{upcomingPlace}</span>
+                </span>
+              )
+            }
           </p>
           <Button
             size="lg"
-            icon="facebook"
-            label="Get Event Updates"
-            href={groupUrl}
+            icon={upcomingMeetup ? "ne" : "facebook"}
+            label={upcomingMeetup ? "View Meetup" : "Get Event Updates"}
+            href={upcomingMeetup ? `/meetups/${upcomingMeetup.slug}` : groupUrl}
           />
         </div>
       </div>
 
       <!-- the stub repeats the date and place for the eye only -->
       <div class="ticket-stub" aria-hidden="true">
-        <span class="stub-label stub-label-date">Date</span>
-        <strong class="stub-date"
-          ><span style="--i: 0">T</span><span style="--i: 1">B</span><span
-            style="--i: 2">A</span
-          ></strong
+        <span class="stub-label stub-label-date">{upcomingMonth ?? "Date"}</span
         >
+        <strong class="stub-date">
+          {
+            (upcomingDay ?? "TBA")
+              .split("")
+              .map((character, index) => (
+                <span style={`--i: ${index}`}>{character}</span>
+              ))
+          }
+        </strong>
         <div class="stub-map">
           <BangladeshMap patternId="ticket-map-dots" />
         </div>
-        <span class="stub-label stub-label-place">Place</span>
-        <span class="stub-place"
-          ><span class="flag-mark"></span>{nextEvent.place}</span
-        >
+        {
+          upcomingPlace && (
+            <>
+              <span class="stub-label stub-label-place">Place</span>
+              <span class="stub-place">
+                {showBangladeshFlag && <span class="flag-mark" />}
+                {upcomingPlace}
+              </span>
+            </>
+          )
+        }
       </div>
     </article>
   </div>
@@ -409,7 +465,7 @@ import { groupUrl, lastEvent, nextEvent } from "../../data/community";
   .ticket-stub .stub-map :global(.map-arrow) {
     stroke: #0d2f4d;
   }
-  /* no lights on the ticket: the venue isn't known yet */
+  /* the map is decorative */
   .ticket-stub .stub-map :global(.map-light) {
     display: none;
   }

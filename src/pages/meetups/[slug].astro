@@ -1,5 +1,6 @@
 ---
 import type { GetStaticPaths } from "astro";
+import { Image } from "astro:assets";
 import Layout from "../../layouts/CommunityLayout.astro";
 import PageIntro from "../../components/community/PageIntro.astro";
 import Button from "../../components/community/Button.astro";
@@ -119,16 +120,28 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
       }
     </aside>
     {
-      meetup.speakers?.length && (
-        <section
-          class="meetup-people"
-          aria-labelledby="meetup-speakers-heading"
-        >
-          <h2 id="meetup-speakers-heading">Speakers</h2>
-          <div class="meetup-speaker-cards">
-            {meetup.speakers.map((speaker) => (
-              <MemberCard member={speaker} />
-            ))}
+      meetup.guest && (
+        <section class="meetup-people" aria-labelledby="meetup-guest-heading">
+          <h2 id="meetup-guest-heading">Meetup guest</h2>
+          <div class="meetup-guest-card">
+            <Image
+              src={meetup.artwork}
+              alt={meetup.artworkAlt}
+              format="webp"
+              widths={[480, 720, 1000, 1254]}
+              sizes="(max-width: 840px) 90vw, (max-width: 1360px) 53vw, 690px"
+            />
+            <div class="meetup-guest-copy">
+              <h3>{meetup.guest.name}</h3>
+              <p class="meetup-guest-role">{meetup.guest.role}</p>
+              <p>{meetup.guest.bio}</p>
+              <Button
+                href={meetup.guest.youtubeUrl}
+                label="Watch on YouTube"
+                variant="outline"
+                size="sm"
+              />
+            </div>
           </div>
         </section>
       )
@@ -305,12 +318,31 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
   .meetup-copy section {
     margin-top: 28px;
   }
-  .meetup-speaker-cards {
+  .meetup-guest-card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+  }
+  .meetup-guest-card :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .meetup-guest-copy {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr));
-    gap: 16px;
-    max-width: 576px;
-    margin-top: 16px;
+    justify-items: start;
+    gap: 10px;
+    padding: clamp(18px, 3vw, 32px);
+  }
+  .meetup-guest-copy h3 {
+    font-size: clamp(24px, 3vw, 34px);
+  }
+  .meetup-guest-copy p {
+    color: var(--ink-2);
+  }
+  .meetup-guest-role {
+    font-weight: 700;
   }
   .meetup-host-card {
     max-width: 280px;

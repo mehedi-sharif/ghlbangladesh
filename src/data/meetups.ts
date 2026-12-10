@@ -71,7 +71,7 @@ export const meetups: Meetup[] = [
     status: "upcoming",
     startsAt: "2026-12-11T21:00:00+06:00",
     duration: "1 hour",
-    capacity: 20,
+    capacity: 100,
     location: "Online",
     registrationUrl:
       "https://api.megamindcrm.com/widget/form/ZqtA3DIo25841xI4zZDv",

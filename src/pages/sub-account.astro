@@ -10,8 +10,7 @@ const surveyUrl = `https://api.megamindcrm.com/widget/survey/${surveyId}`;
 <Layout title={`${title} | HighLevel Bangladesh`} description={description}>
   <div class="wrap application-page">
     <section class="application-intro" aria-labelledby="offer-title">
-      <span class="eyebrow"><span aria-hidden="true">🇧🇩</span> HighLevel Bangladesh community</span>
-      <h1 id="offer-title">{title}</h1>
+      <h1 id="offer-title">30 Free HighLevel<br /><span class="account-word">Sub-Accounts</span> for 60 Days</h1>
       <p class="intro-copy">
         New to HighLevel? Get hands-on practice without paying for a plan. Use the 60 days to learn the platform, build something real, and work toward landing your first client.
       </p>
@@ -20,9 +19,7 @@ const surveyUrl = `https://api.megamindcrm.com/widget/survey/${surveyId}`;
       </p>
     </section>
 
-    <section class="application-card" aria-labelledby="form-heading">
-      <h2 id="form-heading">Apply for a free sub-account</h2>
-      <p class="form-help">Complete the application below. If it doesn’t load, <a href={surveyUrl} target="_blank" rel="noopener noreferrer">open the form in a new tab</a>.</p>
+    <section class="application-card" aria-label="Sub-account application form">
       <iframe
         src={surveyUrl}
         id={surveyId}
@@ -33,6 +30,7 @@ const surveyUrl = `https://api.megamindcrm.com/widget/survey/${surveyId}`;
         data-cookie-consent="true"
         data-cookie-consent-provider="auto"
       ></iframe>
+      <p class="form-help">Complete the application above. If it doesn’t load, <a href={surveyUrl} target="_blank" rel="noopener noreferrer">open the form in a new tab</a>.</p>
       <script is:inline src="https://api.megamindcrm.com/js/form_embed.js"></script>
     </section>
   </div>
@@ -43,24 +41,25 @@ const surveyUrl = `https://api.megamindcrm.com/widget/survey/${surveyId}`;
     max-width: 980px;
     padding-block: clamp(46px, 8vw, 102px) clamp(56px, 9vw, 112px);
   }
-  .application-intro { max-width: 740px; margin-bottom: clamp(26px, 5vw, 48px); }
+  .application-intro { max-width: 820px; margin: 0 auto clamp(26px, 5vw, 48px); }
   .application-intro h1 {
     font-size: clamp(2.2rem, 5.5vw, 4.2rem);
     line-height: 1.07;
     letter-spacing: -0.047em;
     margin: 0.35em 0 0.4em;
     text-wrap: balance;
+    text-align: center;
   }
+  .account-word { white-space: nowrap; }
   .application-intro p, .form-help { color: var(--ink-2); line-height: 1.65; }
   .intro-copy { font-size: clamp(1.05rem, 2vw, 1.25rem); }
   .application-card {
-    padding: clamp(14px, 4vw, 38px);
+    padding: clamp(20px, 5vw, 48px);
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: var(--radius);
   }
-  .application-card h2 { margin: 0 0 0.4em; font-size: clamp(1.45rem, 3.3vw, 2.1rem); }
-  .form-help { margin: 0 0 1rem; }
+  .form-help { margin: 1rem 0 0; }
   .form-help a { color: var(--forest); text-decoration: underline; text-underline-offset: 0.2em; }
   iframe { display: block; border: none; width: 100%; }
 </style>

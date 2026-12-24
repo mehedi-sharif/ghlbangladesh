@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/CommunityLayout.astro";
 
-const title = "30 Free HighLevel Sub-Accounts for 60 Days";
+const title = "HighLevel Giveaway: 30 Free Sub-Accounts for 60 Days";
 const description = "Apply for one of 30 free HighLevel sub-accounts from the HighLevel Bangladesh community. Get 60 days to learn and practice.";
 const surveyId = "gYoTPwcuAz0ESDTrLA99";
 const surveyUrl = `https://api.megamindcrm.com/widget/survey/${surveyId}`;
@@ -10,11 +10,11 @@ const surveyUrl = `https://api.megamindcrm.com/widget/survey/${surveyId}`;
 <Layout title={`${title} | HighLevel Bangladesh`} description={description}>
   <div class="wrap application-page">
     <section class="application-intro" aria-labelledby="offer-title">
-      <h1 id="offer-title">30 Free HighLevel<br /><span class="account-word">Sub-Accounts</span> for 60 Days</h1>
+      <h1 id="offer-title">HighLevel Giveaway:<br />30 Free <span class="account-word">Sub-Accounts</span> for 60 Days</h1>
       <p class="intro-copy">
         New to HighLevel? Get hands-on practice without paying for a plan. Use the 60 days to learn the platform, build something real, and work toward landing your first client.
       </p>
-      <p>
+      <p class="selection-copy">
         We’ll review every application and select 30 people who are ready to learn and practice. Please share accurate information. We’ll start giving selected applicants access on <strong><time datetime="2027-01-01">January 1, 2027</time></strong>.
       </p>
     </section>
@@ -43,7 +43,7 @@ const surveyUrl = `https://api.megamindcrm.com/widget/survey/${surveyId}`;
   }
   .application-intro { max-width: 820px; margin: 0 auto clamp(26px, 5vw, 48px); }
   .application-intro h1 {
-    font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+    font-size: clamp(2rem, 5vw, 3.55rem);
     line-height: 1.07;
     letter-spacing: -0.047em;
     margin: 0.35em 0 0.4em;
@@ -53,6 +53,7 @@ const surveyUrl = `https://api.megamindcrm.com/widget/survey/${surveyId}`;
   .account-word { white-space: nowrap; }
   .application-intro p, .form-help { color: var(--ink-2); line-height: 1.65; }
   .intro-copy { font-size: clamp(1.05rem, 2vw, 1.25rem); }
+  .selection-copy { font-size: clamp(1rem, 2vw, 1.25rem); }
   .application-card {
     padding: clamp(20px, 5vw, 30px);
     background: var(--card);

@@ -1,5 +1,6 @@
 import type { ImageMetadata } from "astro";
 import { members, type Member } from "./community";
+import arhamAbidBanner from "../assets/meetups/arham-abid.webp";
 import hasibAshadGuest from "../assets/meetups/hasib-ashad-guest.png";
 
 interface Meetup {
@@ -12,7 +13,7 @@ interface Meetup {
     name: string;
     role: string;
     bio: string;
-    youtubeUrl: string;
+    youtubeUrl?: string;
   };
   host?: Member;
   artwork: ImageMetadata;
@@ -32,13 +33,32 @@ const mehedi = members.find((member) => member.slug === "mehedi-sharif");
 // to move it into the archive, and add new sessions as separate entries.
 export const meetups: Meetup[] = [
   {
+    slug: "online-meetup-2-arham-abid",
+    title: "Online Meetup #2 with Arham Abid",
+    summary:
+      "Meet Arham Abid, CEO of GHLStarboys and a seven-figure SaaS and agency founder.",
+    description: [
+      "We’re starting 2027 with our second GoHighLevel Bangladesh Community Meetup. On January 8, Arham Abid will join the HighLevel Bangladesh Chapter online as our guest speaker.",
+    ],
+    guest: {
+      name: "Arham Abid",
+      role: "CEO of GHLStarboys",
+      bio: "Arham is a HighLevel SaaSpreneur and Marketplace Award winner. His team of 350+ has served 1,200+ agencies worldwide in the HighLevel space and trained and placed 1,000+ remote virtual assistants.",
+    },
+    artwork: arhamAbidBanner,
+    artworkAlt: "HighLevel Bangladesh Chapter online meetup #2 with Arham Abid, CEO of GHLStarboys.",
+    status: "upcoming",
+    startsAt: "2027-01-08",
+    location: "Online",
+  },
+  {
     slug: "getting-started-with-gohighlevel",
     title: "Getting started with GoHighLevel",
     summary:
-      "Join guest Hasib Ashad to learn what GHL is, what to study first, and how to find your first client.",
+      "Guest Hasib Ashad joined the community to discuss what to learn first in GoHighLevel and how to find a first client.",
     description: [
       "People who are new to HighLevel or curious about it often ask us what it is, how to learn it, and how it can benefit them. We see these questions all the time in the community and in our inboxes.",
-      "That’s why we’re hosting this meetup. We’ll talk about how HighLevel works, how its ecosystem fits together, and where to start learning. If you’re switching from another industry or you’ve started learning from friends and want to build a career with HighLevel, this session is for you. Join us and let’s grow together.",
+      "At our December 11 online meetup, we explored how HighLevel works, where beginners can start learning, and how to turn those skills into a service for clients.",
     ],
     topics: [
       "What is GHL?",
@@ -68,13 +88,11 @@ export const meetups: Meetup[] = [
     artwork: hasibAshadGuest,
     artworkAlt:
       "Hasib Ashad, guest at the GHL Bangladesh online meetup on Friday, December 11 at 9 PM Bangladesh time.",
-    status: "upcoming",
+    status: "completed",
     startsAt: "2026-12-11T21:00:00+06:00",
     duration: "1 hour",
     capacity: 100,
     location: "Online",
-    registrationUrl:
-      "https://api.megamindcrm.com/widget/form/ZqtA3DIo25841xI4zZDv",
   },
 ];
 

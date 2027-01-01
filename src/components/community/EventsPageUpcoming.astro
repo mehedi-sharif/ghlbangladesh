@@ -1,7 +1,7 @@
 ---
 import Button from "./Button.astro";
 import BangladeshMap from "./BangladeshMap.astro";
-import { groupUrl, lastEvent, nextEvent } from "../../data/community";
+import { groupUrl, nextEvent } from "../../data/community";
 import { formatMeetupDate, meetups } from "../../data/meetups";
 
 const upcomingMeetup = meetups.find((meetup) => meetup.status === "upcoming");
@@ -27,15 +27,15 @@ const upcomingMonth = upcomingCalendar.find(
   <div class="wrap">
     <div class="ep-upcoming-head reveal">
       <span class="kicker">Upcoming events</span>
-      <a class="ep-jump" href="#last-event"
-        >Last event · {lastEvent.dateLabel}<svg
+      <a class="ep-jump" href="/meetups/#past-meetups"
+        >Past meetups<svg
           viewBox="0 0 16 16"
           fill="none"
           stroke="currentColor"
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
-          aria-hidden="true"><path d="M8 3.5v9M4 8.5l4 4 4-4"></path></svg
+          aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"></path></svg
         ></a
       >
     </div>

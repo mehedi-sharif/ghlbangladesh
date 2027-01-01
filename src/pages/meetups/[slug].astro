@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import Layout from "../../layouts/CommunityLayout.astro";
 import PageIntro from "../../components/community/PageIntro.astro";
 import Button from "../../components/community/Button.astro";
@@ -16,6 +16,13 @@ export const getStaticPaths = (() =>
 
 const { meetup } = Astro.props;
 const completed = meetup.status === "completed";
+const socialImage = await getImage({
+  src: meetup.artwork,
+  width: 1200,
+  height: 630,
+  fit: "cover",
+  format: "jpeg",
+});
 const hasStartTime = meetup.startsAt?.includes("T");
 const registrationUrl = completed ? undefined : meetup.registrationUrl;
 ---
@@ -23,6 +30,8 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
 <Layout
   title={`${meetup.title} — GHL Bangladesh`}
   description={meetup.summary}
+  socialImage={socialImage.src}
+  socialImageAlt={meetup.artworkAlt}
   floatingHeader
 >
   <PageIntro title={meetup.title} lead={meetup.summary} />
@@ -34,7 +43,7 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
       {
         meetup.topics?.length && (
           <section aria-labelledby="meetup-topics-heading">
-            <h2 id="meetup-topics-heading">What we’ll cover</h2>
+            <h2 id="meetup-topics-heading">{completed ? "What we covered" : "What we’ll cover"}</h2>
             <ul class="meetup-topics">
               {meetup.topics.map((topic) => (
                 <li>{topic}</li>
@@ -110,12 +119,15 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
             aria-controls="meetup-registration"
           />
         ) : (
-          <Button
-            href={groupUrl}
-            icon="facebook"
-            label="Get Facebook updates"
-            size="sm"
-          />
+          <>
+            <p class="registration-notice">Registration link coming soon.</p>
+            <Button
+              href={groupUrl}
+              icon="facebook"
+              label="Get Facebook updates"
+              size="sm"
+            />
+          </>
         )
       }
     </aside>
@@ -135,12 +147,14 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
               <h3>{meetup.guest.name}</h3>
               <p class="meetup-guest-role">{meetup.guest.role}</p>
               <p>{meetup.guest.bio}</p>
-              <Button
-                href={meetup.guest.youtubeUrl}
-                label="Watch on YouTube"
-                variant="outline"
-                size="sm"
-              />
+              {meetup.guest.youtubeUrl && (
+                <Button
+                  href={meetup.guest.youtubeUrl}
+                  label="Watch on YouTube"
+                  variant="outline"
+                  size="sm"
+                />
+              )}
             </div>
           </div>
         </section>
@@ -376,6 +390,9 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
   }
   .meetup-info h2 {
     font-size: clamp(23px, 2.5vw, 32px);
+  }
+  .registration-notice {
+    margin-bottom: 12px;
   }
   .meetup-info dl {
     margin: 14px 0 24px;

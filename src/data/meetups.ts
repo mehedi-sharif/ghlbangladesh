@@ -40,6 +40,11 @@ export const meetups: Meetup[] = [
     description: [
       "We’re starting 2027 with our second GoHighLevel Bangladesh Community Meetup. On January 8, Arham Abid will join the HighLevel Bangladesh Chapter online as our guest speaker.",
     ],
+    topics: [
+      "How Arham built GHLStarboys and what he learned along the way",
+      "What global agencies look for and which HighLevel skills and services to focus on in 2027",
+      "Advice for HighLevel professionals in Bangladesh, followed by a live Q&A",
+    ],
     guest: {
       name: "Arham Abid",
       role: "CEO of GHLStarboys",
@@ -48,8 +53,11 @@ export const meetups: Meetup[] = [
     artwork: arhamAbidBanner,
     artworkAlt: "HighLevel Bangladesh Chapter online meetup #2 with Arham Abid, CEO of GHLStarboys.",
     status: "upcoming",
-    startsAt: "2027-01-08",
+    startsAt: "2027-01-08T21:00:00+06:00",
+    duration: "1 hour",
     location: "Online",
+    registrationUrl:
+      "https://api.megamindcrm.com/events/event-details/6b36257840d2cdaca39e4d57",
   },
   {
     slug: "getting-started-with-gohighlevel",

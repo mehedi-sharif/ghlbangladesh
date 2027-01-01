@@ -111,7 +111,7 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
         ) : registrationUrl ? (
           <Button
             href={registrationUrl}
-            label="Register for meetup"
+            label="Reserve your seat"
             size="lg"
             class="meetup-register"
             data-meetup-register
@@ -182,7 +182,7 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
         <div class="registration-panel">
           <div class="registration-header">
             <div>
-              <h2 id="registration-title">Register for meetup</h2>
+              <h2 id="registration-title">Reserve your seat</h2>
               <p id="registration-meetup">{meetup.title}</p>
             </div>
             <form method="dialog">
@@ -196,10 +196,10 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
               </button>
             </form>
           </div>
-          <iframe class="registration-form" title="Meetup registration form" />
+          <iframe class="registration-form" title="Meetup registration" />
           <p class="registration-fallback">
             <a href={registrationUrl} target="_blank" rel="noopener noreferrer">
-              Open form in a new tab
+              Open registration in a new tab
             </a>
           </p>
         </div>
@@ -237,7 +237,7 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
   }
   #meetup-registration {
     --dialog-gutter: clamp(12px, 3vw, 28px);
-    width: min(680px, calc(100% - 2 * var(--dialog-gutter)));
+    width: min(1000px, calc(100% - 2 * var(--dialog-gutter)));
     height: min(780px, calc(100dvh - 2 * var(--dialog-gutter)));
     max-width: none;
     max-height: none;

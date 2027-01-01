@@ -28,11 +28,19 @@ export default defineConfig({
     "/webinars": { status: 301, destination: "/meetups" },
     "/webinars/next-webinar": {
       status: 301,
-      destination: "/meetups/getting-started-with-gohighlevel",
+      destination: "/meetups/E1",
     },
     "/meetup/getting-started-with-gohighlevel": {
       status: 301,
-      destination: "/meetups/getting-started-with-gohighlevel?from=meetup",
+      destination: "/meetups/E1",
+    },
+    "/meetups/getting-started-with-gohighlevel": {
+      status: 301,
+      destination: "/meetups/E1",
+    },
+    "/meetups/online-meetup-2-arham-abid": {
+      status: 301,
+      destination: "/meetups/E2",
     },
   },
   image: { service: sharpImageService() },

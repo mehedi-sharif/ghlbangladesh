@@ -29,11 +29,12 @@ interface Meetup {
 
 const mehedi = members.find((member) => member.slug === "mehedi-sharif");
 
-// Keep each entry and its slug after the session. Set its status to "completed"
+// Use E1, E2, etc. for online meetup slugs. Keep the slug after the session.
+// Set its status to "completed"
 // to move it into the archive, and add new sessions as separate entries.
 export const meetups: Meetup[] = [
   {
-    slug: "online-meetup-2-arham-abid",
+    slug: "E2",
     title: "Online Meetup #2 with Arham Abid",
     summary:
       "Meet Arham Abid, CEO of GHLStarboys and a seven-figure SaaS and agency founder.",
@@ -60,7 +61,7 @@ export const meetups: Meetup[] = [
       "https://api.megamindcrm.com/events/event-details/6b36257840d2cdaca39e4d57",
   },
   {
-    slug: "getting-started-with-gohighlevel",
+    slug: "E1",
     title: "Getting started with GoHighLevel",
     summary:
       "Guest Hasib Ashad joined the community to discuss what to learn first in GoHighLevel and how to find a first client.",

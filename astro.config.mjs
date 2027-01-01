@@ -27,6 +27,14 @@ export default defineConfig({
     },
     "/meetups/E1": { status: 301, destination: "/meetups/E1-hasib-ashad" },
     "/meetups/E2": { status: 301, destination: "/meetups/E2-arham-abid" },
+    "/meetups/e2-arham-abid": {
+      status: 301,
+      destination: "/meetups/E2-arham-abid",
+    },
+    "/meetups/e2-ahram-abid": {
+      status: 301,
+      destination: "/meetups/E2-arham-abid",
+    },
     "/webinars": { status: 301, destination: "/meetups" },
     "/webinars/next-webinar": {
       status: 301,

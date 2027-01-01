@@ -17,6 +17,12 @@
 /meetups/E1/ /meetups/E1-hasib-ashad 301
 /meetups/E2 /meetups/E2-arham-abid 301
 /meetups/E2/ /meetups/E2-arham-abid 301
+/meetups/E2-ahram-abid /meetups/E2-arham-abid 301
+/meetups/E2-ahram-abid/ /meetups/E2-arham-abid 301
+/meetups/e2-arham-abid /meetups/E2-arham-abid 301
+/meetups/e2-arham-abid/ /meetups/E2-arham-abid 301
+/meetups/e2-ahram-abid /meetups/E2-arham-abid 301
+/meetups/e2-ahram-abid/ /meetups/E2-arham-abid 301
 /webinars /meetups 301
 /webinars/ /meetups 301
 /webinars/next-webinar /meetups/E1-hasib-ashad 301

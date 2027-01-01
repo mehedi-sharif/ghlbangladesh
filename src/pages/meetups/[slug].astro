@@ -43,7 +43,9 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
       {
         meetup.topics?.length && (
           <section aria-labelledby="meetup-topics-heading">
-            <h2 id="meetup-topics-heading">{completed ? "What we covered" : "What we’ll cover"}</h2>
+            <h2 id="meetup-topics-heading">
+              {completed ? "What we covered" : "What we’ll cover"}
+            </h2>
             <ul class="meetup-topics">
               {meetup.topics.map((topic) => (
                 <li>{topic}</li>
@@ -52,22 +54,24 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
           </section>
         )
       }
-      {meetup.presentation && (
-        <section aria-labelledby="presentation-heading">
-          <h2 id="presentation-heading">Presentation</h2>
-          <p>{meetup.presentation.title}</p>
-          <Button
-            class="presentation-download"
-            href={meetup.presentation.url}
-            label="Download presentation (PDF)"
-            aria-label={`Download ${meetup.presentation.title} (PDF)`}
-            variant="outline"
-            icon="down"
-            size="sm"
-            download
-          />
-        </section>
-      )}
+      {
+        meetup.presentation && (
+          <section aria-labelledby="presentation-heading">
+            <h2 id="presentation-heading">Presentation</h2>
+            <p>{meetup.presentation.title}</p>
+            <Button
+              class="presentation-download"
+              href={meetup.presentation.url}
+              label="Download presentation (PDF)"
+              aria-label={`Download ${meetup.presentation.title} (PDF)`}
+              variant="outline"
+              icon="down"
+              size="sm"
+              download
+            />
+          </section>
+        )
+      }
     </div>
 
     <aside class="meetup-info" aria-labelledby="meetup-info-heading">
@@ -119,7 +123,7 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
           <dt>Location</dt>
           <dd>{meetup.location ?? "To be announced"}</dd>
         </div>
-        <div><dt>Organizer</dt><dd>GHL Bangladesh</dd></div>
+        <div><dt>Organizer</dt><dd>HighLevel Bangladesh Chapter</dd></div>
       </dl>
       {
         completed ? (

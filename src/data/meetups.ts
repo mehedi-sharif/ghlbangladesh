@@ -8,6 +8,7 @@ interface Meetup {
   title: string;
   summary: string;
   description: string[];
+  presentation?: { title: string; url: string };
   topics?: string[];
   guest?: {
     name: string;
@@ -63,6 +64,10 @@ export const meetups: Meetup[] = [
   {
     slug: "E1",
     title: "Getting started with GoHighLevel",
+    presentation: {
+      title: "Paths to Monetize GoHighLevel Skills",
+      url: "/downloads/paths-to-monetize-gohighlevel-skills.pdf",
+    },
     summary:
       "Guest Hasib Ashad joined the community to discuss what to learn first in GoHighLevel and how to find a first client.",
     description: [

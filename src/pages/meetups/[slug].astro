@@ -52,6 +52,22 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
           </section>
         )
       }
+      {meetup.presentation && (
+        <section aria-labelledby="presentation-heading">
+          <h2 id="presentation-heading">Presentation</h2>
+          <p>{meetup.presentation.title}</p>
+          <Button
+            class="presentation-download"
+            href={meetup.presentation.url}
+            label="Download presentation (PDF)"
+            aria-label={`Download ${meetup.presentation.title} (PDF)`}
+            variant="outline"
+            icon="down"
+            size="sm"
+            download
+          />
+        </section>
+      )}
     </div>
 
     <aside class="meetup-info" aria-labelledby="meetup-info-heading">
@@ -331,6 +347,9 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
   }
   .meetup-copy section {
     margin-top: 28px;
+  }
+  .meetup-copy :global(.presentation-download) {
+    margin-top: 12px;
   }
   .meetup-guest-card {
     overflow: hidden;

@@ -17,7 +17,7 @@ export const getStaticPaths = (() =>
 const { meetup } = Astro.props;
 const completed = meetup.status === "completed";
 const socialImage = await getImage({
-  src: meetup.artwork,
+  src: meetup.shareImage?.src ?? meetup.artwork,
   width: 1200,
   height: 630,
   fit: "cover",
@@ -31,7 +31,7 @@ const registrationUrl = completed ? undefined : meetup.registrationUrl;
   title={`${meetup.title} — GHL Bangladesh`}
   description={meetup.summary}
   socialImage={socialImage.src}
-  socialImageAlt={meetup.artworkAlt}
+  socialImageAlt={meetup.shareImage?.alt ?? meetup.artworkAlt}
   floatingHeader
 >
   <PageIntro title={meetup.title} lead={meetup.summary} />

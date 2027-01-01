@@ -1,6 +1,7 @@
 import type { ImageMetadata } from "astro";
 import { members, type Member } from "./community";
 import arhamAbidBanner from "../assets/meetups/arham-abid.webp";
+import arhamAbidShareBanner from "../assets/meetups/e2-arham-abid-mehedi-sharif.webp";
 import hasibAshadGuest from "../assets/meetups/hasib-ashad-guest.png";
 
 interface Meetup {
@@ -19,6 +20,7 @@ interface Meetup {
   host?: Member;
   artwork: ImageMetadata;
   artworkAlt: string;
+  shareImage?: { src: ImageMetadata; alt: string };
   status: "upcoming" | "completed";
   /** ISO 8601 date, or date and time with an explicit UTC offset. */
   startsAt?: string;
@@ -53,6 +55,10 @@ export const meetups: Meetup[] = [
       bio: "Arham is a HighLevel SaaSpreneur and Marketplace Award winner. His team of 350+ has served 1,200+ agencies worldwide in the HighLevel space and trained and placed 1,000+ remote virtual assistants.",
     },
     artwork: arhamAbidBanner,
+    shareImage: {
+      src: arhamAbidShareBanner,
+      alt: "HighLevel Bangladesh online meetup #2 with guest Arham Abid and host Mehedi Sharif, January 8 at 9 PM Bangladesh time.",
+    },
     artworkAlt: "HighLevel Bangladesh Chapter online meetup #2 with Arham Abid, CEO of GHLStarboys.",
     status: "upcoming",
     startsAt: "2027-01-08T21:00:00+06:00",

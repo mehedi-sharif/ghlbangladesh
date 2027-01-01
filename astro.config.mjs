@@ -25,22 +25,24 @@ export default defineConfig({
       status: 301,
       destination: "/meetups/meetup-2026",
     },
+    "/meetups/E1": { status: 301, destination: "/meetups/E1-hasib-ashad" },
+    "/meetups/E2": { status: 301, destination: "/meetups/E2-arham-abid" },
     "/webinars": { status: 301, destination: "/meetups" },
     "/webinars/next-webinar": {
       status: 301,
-      destination: "/meetups/E1",
+      destination: "/meetups/E1-hasib-ashad",
     },
     "/meetup/getting-started-with-gohighlevel": {
       status: 301,
-      destination: "/meetups/E1",
+      destination: "/meetups/E1-hasib-ashad",
     },
     "/meetups/getting-started-with-gohighlevel": {
       status: 301,
-      destination: "/meetups/E1",
+      destination: "/meetups/E1-hasib-ashad",
     },
     "/meetups/online-meetup-2-arham-abid": {
       status: 301,
-      destination: "/meetups/E2",
+      destination: "/meetups/E2-arham-abid",
     },
   },
   image: { service: sharpImageService() },
